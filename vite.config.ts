@@ -7,6 +7,7 @@ import { shopApiPlugin } from './vite-plugin-api';
 
 export default defineConfig(() => {
   return {
+  base: '/SONU-CSC-calculation-and-Tally/',
     plugins: [
       react(),
       tailwindcss(),
