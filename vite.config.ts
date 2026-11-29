@@ -5,9 +5,13 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { shopApiPlugin } from './vite-plugin-api';
 
+// GitHub Pages serves this project from a repository subpath (including the
+// trailing hyphen in the repository name), not from the domain root.
+const base = '/SONU-CSC-calculation-and-Tally-/';
+
 export default defineConfig(() => {
   return {
-  base: '/SONU-CSC-calculation-and-Tally/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -23,30 +27,30 @@ export default defineConfig(() => {
           'assets/aistudio/Radhamadhab_Online_Center_Logo_68908320.png',
         ],
         manifest: {
-          id: '/',
+          id: base,
           name: 'রাধা মাধব অনলাইন সেন্টার - Shop Management',
           short_name: 'রাধা মাধব',
           description: 'Daily accounting and shop management system for Radhamadhab Online Center.',
           theme_color: '#1e3a8a',
           background_color: '#020617',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -60,7 +64,7 @@ export default defineConfig(() => {
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
-          navigateFallback: '/index.html',
+          navigateFallback: `${base}index.html`,
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
             {
